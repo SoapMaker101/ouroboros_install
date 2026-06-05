@@ -55,7 +55,12 @@ step "[2/7] Устанавливаю системные пакеты (apt)..."
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
+if ! command -v curl >/dev/null 2>&1 || ! curl --version >/dev/null 2>&1; then
+  echo "    curl отсутствует или сломан — переустанавливаю..."
+  apt-get install -y --reinstall curl ca-certificates 2>/dev/null || apt-get install -y curl ca-certificates
+fi
 apt-get install -y python3 python3-venv python3-pip git curl ca-certificates
+command -v curl >/dev/null 2>&1 || die "curl не установился. Выполните: apt install --reinstall -y curl"
 
 step "[3/7] Определяю последний стабильный релиз Ouroboros..."
 
