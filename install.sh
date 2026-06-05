@@ -30,7 +30,11 @@ if [[ "$(uname -s 2>/dev/null || true)" != "Linux" ]]; then
 fi
 
 if [[ "$(id -u)" -ne 0 ]]; then
-  echo "Предупреждение: вы не root. Рекомендуется: ssh root@IP"
+  die "Вы вошли не как root (сейчас: $(whoami)). Установка невозможна.
+Выйдите: exit
+Подключитесь снова: ssh root@ВАШ_IP
+Проверьте, что в начале строки root@..., а не ubuntu@... или другое имя.
+Затем снова запустите команду curl | bash."
 fi
 
 if [[ -x "${INSTALL_DIR}/.venv/bin/ouroboros" ]] && [[ "${OUROBOROS_REINSTALL:-0}" != "1" ]]; then
