@@ -1,6 +1,7 @@
 #!/bin/bash
 # Установщик Ouroboros на Ubuntu VPS (Xorek и аналоги).
 # Использование (на сервере, после ssh):
+#   Если нет curl: apt update && apt install -y curl
 #   curl -fsSL "https://raw.githubusercontent.com/SoapMaker101/ouroboros_install/main/install.sh" | bash
 #
 # Переустановка:
